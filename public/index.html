@@ -1,0 +1,2624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAIF-MD-V6 | VIP WhatsApp Bot Control Dashboard</title>
+    <meta name="description" content="KAIF-MD-V6 ULTRA VIP WhatsApp Bot Control Panel - QR Code, Pairing Code, Auto Forward & Multi-Pair Text Changer Dashboard">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #060913;
+            --card-bg: rgba(13, 20, 36, 0.92);
+            --card-border: rgba(99, 102, 241, 0.24);
+            --accent: #00f2fe;
+            --accent-hover: #38bdf8;
+            --accent-glow: rgba(0, 242, 254, 0.35);
+            --text-main: #f1f5f9;
+            --text-sub: #94a3b8;
+            --whatsapp: #10b981;
+            --whatsapp-dark: #059669;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --info: #00f2fe;
+            --purple: #a855f7;
+            --neon-pink: #ec4899;
+            --input-bg: rgba(6, 10, 22, 0.75);
+            --vip-gradient: linear-gradient(135deg, #00f2fe 0%, #a855f7 50%, #ec4899 100%);
+            --vip-btn-gradient: linear-gradient(135deg, #0284c7 0%, #6366f1 50%, #a855f7 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 24px 16px 60px 16px;
+            background-image: 
+                radial-gradient(circle at 10% 10%, rgba(0, 242, 254, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 90% 15%, rgba(168, 85, 247, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 50% 80%, rgba(236, 72, 153, 0.08) 0%, transparent 60%),
+                radial-gradient(circle at 80% 90%, rgba(16, 185, 129, 0.08) 0%, transparent 45%);
+            background-attachment: fixed;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 860px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 28px;
+            padding: 28px;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+        }
+
+        /* VIP Reset Session Button */
+        .btn-reset-session {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(220, 38, 38, 0.25));
+            border: 1px solid rgba(239, 68, 68, 0.45);
+            color: #fca5a5;
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-reset-session:hover {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.35), rgba(220, 38, 38, 0.5));
+            color: #fff;
+            box-shadow: 0 0 14px rgba(239, 68, 68, 0.4);
+            transform: translateY(-1px);
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid var(--card-border);
+            margin-bottom: 24px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-icon {
+            width: 54px;
+            height: 54px;
+            background: linear-gradient(135deg, rgba(37, 211, 102, 0.2), rgba(0, 168, 132, 0.35));
+            color: var(--whatsapp);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            border: 1px solid rgba(37, 211, 102, 0.35);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.2);
+        }
+
+        .logo-text h1 {
+            font-size: 24px;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-text h1 .version-pill {
+            font-size: 11px;
+            background: rgba(37, 211, 102, 0.15);
+            color: var(--whatsapp);
+            border: 1px solid rgba(37, 211, 102, 0.3);
+            padding: 2px 8px;
+            border-radius: 100px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-text span {
+            font-size: 12px;
+            color: var(--text-sub);
+            font-weight: 600;
+            display: block;
+            margin-top: 2px;
+        }
+
+        /* Metrics Ribbon */
+        .metrics-ribbon {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .metric-pill {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .metric-pill:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .metric-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .metric-details {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .metric-label {
+            font-size: 10.5px;
+            color: var(--text-sub);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .metric-value {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Quick Navigation Jump Bar */
+        .nav-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 24px;
+            scrollbar-width: none;
+        }
+
+        .nav-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-tab-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--card-border);
+            color: var(--text-sub);
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-tab-btn:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .nav-tab-btn.active {
+            background: rgba(0, 168, 132, 0.15);
+            border-color: var(--accent);
+            color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 168, 132, 0.2);
+        }
+
+        /* Section Cards */
+        .section-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--card-border);
+            border-radius: 22px;
+            padding: 22px;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-subtitle {
+            font-size: 12px;
+            color: var(--text-sub);
+            margin-top: 2px;
+        }
+
+        /* Tabs inside Connection */
+        .tab-switch {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 4px;
+            border-radius: 14px;
+            border: 1px solid var(--card-border);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-sub);
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 13.5px;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .tab-btn.active {
+            border-color: rgba(0, 168, 132, 0.4);
+            background: rgba(0, 168, 132, 0.18);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(0, 168, 132, 0.15);
+        }
+
+        .qr-display {
+            text-align: center;
+            padding: 16px;
+        }
+
+        .qr-wrapper img {
+            width: 220px;
+            height: 220px;
+            border-radius: 18px;
+            border: 6px solid #fff;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+            transition: transform 0.3s ease;
+        }
+
+        .qr-wrapper img:hover {
+            transform: scale(1.02);
+        }
+
+        .no-qr {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            color: var(--text-sub);
+            padding: 32px 20px;
+            min-height: 200px;
+        }
+
+        .pair-display {
+            padding: 8px;
+        }
+
+        /* Toggles Grid */
+        .toggle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 12px;
+        }
+
+        .toggle-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--card-border);
+            padding: 14px 18px;
+            border-radius: 16px;
+            transition: all 0.25s ease;
+        }
+
+        .toggle-item:hover {
+            border-color: rgba(0, 168, 132, 0.4);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .toggle-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .toggle-name {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toggle-desc {
+            font-size: 11.5px;
+            color: var(--text-sub);
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 48px;
+            height: 26px;
+            flex-shrink: 0;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #2a3942;
+            transition: .3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 2px;
+            background-color: #fff;
+            transition: .3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+        }
+
+        input:checked + .slider {
+            background-color: var(--accent);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(21px);
+        }
+
+        /* Form Inputs */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .form-group label span.hint {
+            font-size: 11px;
+            color: var(--text-sub);
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            background: var(--input-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 12px 16px;
+            color: #fff;
+            font-size: 13.5px;
+            outline: none;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+            background: rgba(0, 0, 0, 0.45);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            line-height: 1.5;
+            font-family: 'JetBrains Mono', Consolas, monospace;
+            font-size: 12.5px;
+        }
+
+        /* Pair Rules Builder List */
+        .pair-rule-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 8px 12px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .pair-num-badge {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: var(--text-sub);
+            width: 26px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .pair-arrow {
+            color: var(--accent);
+            font-weight: 800;
+            font-size: 16px;
+            flex-shrink: 0;
+            padding: 0 4px;
+        }
+
+        .btn-del-rule {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #f87171;
+            border-radius: 10px;
+            width: 38px;
+            height: 38px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .btn-del-rule:hover {
+            background: rgba(239, 68, 68, 0.3);
+            border-color: rgba(239, 68, 68, 0.6);
+        }
+
+        /* Buttons & Actions */
+        .btn-group-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #059669);
+            color: #fff;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 16px;
+            font-size: 14.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.25s ease;
+            box-shadow: 0 8px 20px rgba(0, 168, 132, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(0, 168, 132, 0.35);
+            background: linear-gradient(135deg, var(--accent-hover), #10b981);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.04);
+            color: #fff;
+            border: 1px solid var(--card-border);
+            padding: 14px 20px;
+            border-radius: 16px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.12);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            padding: 14px 20px;
+            border-radius: 16px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-danger:hover {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: rgba(239, 68, 68, 0.5);
+        }
+
+        /* Preset Chips */
+        .preset-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+            margin-bottom: 16px;
+        }
+
+        .preset-chip {
+            background: rgba(168, 85, 247, 0.12);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            color: #c084fc;
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .preset-chip:hover {
+            background: rgba(168, 85, 247, 0.22);
+            border-color: rgba(168, 85, 247, 0.5);
+            transform: translateY(-1px);
+        }
+
+        /* Live Tester Box */
+        .tester-box {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 168, 132, 0.25);
+            border-radius: 18px;
+            padding: 18px;
+            margin-top: 14px;
+        }
+
+        .tester-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .tester-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .clean-result-box {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(37, 211, 102, 0.25);
+            border-radius: 12px;
+            padding: 14px;
+            margin-top: 12px;
+            font-family: 'JetBrains Mono', Consolas, monospace;
+            font-size: 12px;
+            line-height: 1.6;
+            color: #a7f3d0;
+            white-space: pre-wrap;
+            word-break: break-word;
+            display: none;
+        }
+
+        /* WhatsApp-style Comparison & Document Cards */
+        .preview-comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 14px;
+            margin-top: 14px;
+        }
+
+        .preview-panel {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 16px;
+            padding: 14px;
+            border: 1px solid var(--card-border);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .preview-panel.panel-original {
+            border-color: rgba(239, 68, 68, 0.35);
+        }
+
+        .preview-panel.panel-cleaned {
+            border-color: rgba(37, 211, 102, 0.45);
+            box-shadow: 0 0 20px rgba(37, 211, 102, 0.08);
+        }
+
+        .preview-badge-orig {
+            font-size: 11px;
+            font-weight: 800;
+            color: #f87171;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .preview-badge-clean {
+            font-size: 11px;
+            font-weight: 800;
+            color: #25d366;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .wa-chat-bubble {
+            background: #1f2c34;
+            border-radius: 12px;
+            border-top-left-radius: 4px;
+            padding: 12px 14px;
+            color: #e9edef;
+            font-size: 12.5px;
+            line-height: 1.55;
+            white-space: pre-wrap;
+            word-break: break-word;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            font-family: inherit;
+        }
+
+        .wa-bubble-time {
+            font-size: 10.5px;
+            color: #8696a0;
+            text-align: right;
+            margin-top: 6px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .wa-doc-bubble {
+            background: #1f2c34;
+            border-radius: 12px;
+            border-top-left-radius: 4px;
+            padding: 10px;
+            color: #e9edef;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+
+        .wa-doc-inner {
+            background: #2a3942;
+            border-radius: 8px;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .wa-doc-icon {
+            width: 40px;
+            height: 46px;
+            background: linear-gradient(135deg, #8b5cf6, #6366f1);
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .wa-doc-icon-ext {
+            font-size: 9.5px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .wa-doc-details {
+            overflow: hidden;
+            flex: 1;
+        }
+
+        .wa-doc-filename {
+            font-weight: 700;
+            color: #fff;
+            font-size: 12.5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.3;
+        }
+
+        .wa-doc-meta {
+            font-size: 11px;
+            color: #8696a0;
+            margin-top: 2px;
+        }
+
+        .wa-doc-caption {
+            padding: 10px 4px 4px 4px;
+            font-size: 12.5px;
+            color: #e9edef;
+            white-space: pre-wrap;
+            line-height: 1.45;
+        }
+
+        .example-tab-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--card-border);
+            color: var(--text-sub);
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .example-tab-btn.active {
+            background: rgba(0, 168, 132, 0.18);
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        /* Help Info Box */
+        .info-tip-box {
+            background: rgba(56, 189, 248, 0.08);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 14px;
+            padding: 12px 16px;
+            font-size: 12px;
+            color: #bae6fd;
+            line-height: 1.6;
+            margin-top: 12px;
+        }
+
+        /* Console Stream */
+        .log-box {
+            background: #090d11;
+            border-radius: 18px;
+            border: 1px solid var(--card-border);
+            padding: 16px;
+            margin-top: 12px;
+        }
+
+        .log-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 8px;
+        }
+
+        .log-console {
+            height: 190px;
+            overflow-y: auto;
+            font-family: 'JetBrains Mono', Consolas, monospace;
+            font-size: 11.5px;
+            line-height: 1.6;
+            color: #cbd5e1;
+            word-break: break-all;
+        }
+
+        #configMessage {
+            margin-top: 14px;
+            text-align: center;
+            font-size: 13.5px;
+            font-weight: 700;
+            min-height: 28px;
+        }
+
+        .footer {
+            margin-top: 28px;
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-sub);
+            font-size: 12.5px;
+        }
+
+        .footer strong {
+            color: var(--accent);
+        }
+
+        /* ==========================================================================
+           VIP ULTRA-RESPONSIVE MOBILE DESIGN SYSTEM (< 680px)
+           ========================================================================== */
+        @media (max-width: 680px) {
+            body {
+                padding: 12px 8px 45px 8px;
+            }
+
+            .container {
+                max-width: 100%;
+                width: 100%;
+            }
+
+            .card {
+                padding: 16px 12px;
+                border-radius: 20px;
+                box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+                padding-bottom: 16px;
+                margin-bottom: 18px;
+            }
+
+            .logo-area {
+                gap: 12px;
+                width: 100%;
+            }
+
+            .logo-icon {
+                width: 44px;
+                height: 44px;
+                font-size: 22px;
+                border-radius: 14px;
+                flex-shrink: 0;
+            }
+
+            .logo-text h1 {
+                font-size: 19px;
+                flex-wrap: wrap;
+                gap: 6px;
+                line-height: 1.25;
+            }
+
+            .logo-text h1 .version-pill {
+                font-size: 10px;
+                padding: 2px 7px;
+                letter-spacing: 0.5px;
+            }
+
+            .logo-text span {
+                font-size: 11px;
+                line-height: 1.4;
+            }
+
+            /* Metrics Ribbon - 2 Clean Columns on Mobile */
+            .metrics-ribbon {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+                margin-bottom: 18px;
+            }
+
+            .metric-pill {
+                padding: 8px 10px;
+                border-radius: 12px;
+                gap: 8px;
+                min-width: 0;
+            }
+
+            .metric-icon {
+                width: 28px;
+                height: 28px;
+                font-size: 12px;
+                border-radius: 8px;
+                flex-shrink: 0;
+            }
+
+            .metric-label {
+                font-size: 9px;
+                letter-spacing: 0.3px;
+            }
+
+            .metric-value {
+                font-size: 11.5px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                min-width: 0;
+            }
+
+            /* Section Cards & Headers */
+            .section-card {
+                padding: 16px 12px;
+                border-radius: 18px;
+                margin-bottom: 18px;
+            }
+
+            .section-header {
+                display: flex;
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                align-items: center;
+                gap: 8px;
+                margin-bottom: 14px;
+            }
+
+            .section-header > div:first-child {
+                flex: 1 1 200px;
+                min-width: 0;
+            }
+
+            .section-header > .switch,
+            .section-header > div:last-child {
+                flex-shrink: 0;
+            }
+
+            .form-group label {
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                gap: 3px !important;
+            }
+
+            .form-group label .hint {
+                font-size: 11px !important;
+                line-height: 1.35 !important;
+            }
+
+            .form-control {
+                width: 100% !important;
+                box-sizing: border-box !important;
+                font-size: 13px !important;
+            }
+
+            .section-title {
+                font-size: 13.5px;
+                line-height: 1.3;
+            }
+
+            .section-subtitle {
+                font-size: 11px;
+                line-height: 1.4;
+            }
+
+            /* Quick Navigation Jump Tabs */
+            .nav-tabs {
+                margin-bottom: 18px;
+                padding-bottom: 6px;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .nav-tab-btn {
+                padding: 7px 12px;
+                font-size: 11.5px;
+                border-radius: 100px;
+            }
+
+            /* Connection Tab Switchers */
+            .tab-switch {
+                gap: 6px;
+                padding: 3px;
+                margin-bottom: 16px;
+                border-radius: 12px;
+            }
+
+            .tab-btn {
+                padding: 10px 8px;
+                font-size: 12.5px;
+                border-radius: 8px;
+            }
+
+            /* QR View on Mobile */
+            .qr-display {
+                padding: 10px 0;
+            }
+
+            .qr-wrapper img {
+                max-width: 100%;
+                width: 220px;
+                height: auto;
+            }
+
+            /* Pairing Code Phone Group on Mobile */
+            .pair-phone-group {
+                flex-direction: column !important;
+                gap: 8px !important;
+            }
+
+            .pair-phone-group .btn-primary {
+                width: 100% !important;
+                margin-top: 4px;
+            }
+
+            /* Toggles Grid 1 Column on Mobile */
+            .toggle-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .toggle-item {
+                padding: 12px 14px;
+                border-radius: 14px;
+            }
+
+            /* Routing Mode Selector Cards */
+            .routing-mode-grid {
+                grid-template-columns: 1fr !important;
+                gap: 8px !important;
+            }
+
+            /* Stacked VIP Mobile Layout for Pair Rules & 1-to-1 Route Boxes */
+            .pair-rule-row {
+                flex-wrap: wrap;
+                gap: 8px;
+                padding: 12px 10px;
+                background: rgba(0, 0, 0, 0.4);
+                border-radius: 14px;
+                border: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            .pair-rule-row .pair-num-badge {
+                order: 1;
+                font-size: 12px;
+                font-weight: 800;
+                color: #00f2fe;
+                width: auto;
+                text-align: left;
+            }
+
+            .pair-rule-row .btn-del-rule {
+                order: 2;
+                margin-left: auto;
+                width: 34px;
+                height: 34px;
+                font-size: 13px;
+            }
+
+            .pair-rule-row input.form-control:first-of-type {
+                order: 3;
+                width: 100% !important;
+                flex: none !important;
+                font-size: 13px;
+                padding: 10px 12px;
+            }
+
+            .pair-rule-row .pair-arrow {
+                order: 4;
+                width: 100%;
+                text-align: center;
+                font-size: 15px;
+                padding: 2px 0;
+            }
+
+            .pair-rule-row input.form-control:last-of-type {
+                order: 5;
+                width: 100% !important;
+                flex: none !important;
+                font-size: 13px;
+                padding: 10px 12px;
+            }
+
+            /* Action Buttons full-width & touch friendly */
+            .btn-group-actions {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                margin-top: 16px;
+            }
+
+            .btn-primary, .btn-secondary, .btn-danger {
+                width: 100% !important;
+                padding: 12px 16px;
+                font-size: 13.5px;
+                border-radius: 14px;
+            }
+
+            .btn-reset-session {
+                padding: 6px 12px;
+                font-size: 11px;
+            }
+
+            /* Console Log Viewer on Mobile */
+            .log-box {
+                padding: 12px;
+                border-radius: 16px;
+            }
+
+            .log-console {
+                height: 160px;
+                font-size: 10.5px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .metrics-ribbon {
+                grid-template-columns: 1fr;
+            }
+            .logo-text h1 {
+                font-size: 17px;
+            }
+            .pair-rule-row {
+                padding: 10px 8px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <!-- Header -->
+            <header class="header">
+                <div class="logo-area">
+                    <div class="logo-icon" style="background: linear-gradient(135deg, rgba(0, 242, 254, 0.2), rgba(168, 85, 247, 0.35)); color: #00f2fe; border: 1px solid rgba(0, 242, 254, 0.4); box-shadow: 0 8px 24px rgba(0, 242, 254, 0.25);">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1 style="background: linear-gradient(135deg, #ffffff 40%, #00f2fe 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">KAIF-MD <span class="version-pill" style="background: linear-gradient(135deg, rgba(0, 242, 254, 0.2), rgba(168, 85, 247, 0.25)); color: #00f2fe; border: 1px solid rgba(0, 242, 254, 0.45); -webkit-text-fill-color: #00f2fe; box-shadow: 0 0 12px rgba(0, 242, 254, 0.25);">V6 ULTRA VIP</span></h1>
+                        <span>Autonomous Multi-Forward Engine • AI Media Processor • WhatsApp V6 Core</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Metrics Ribbon -->
+            <div class="metrics-ribbon">
+                <div class="metric-pill" id="pillWhatsapp">
+                    <div class="metric-icon" style="background: rgba(37,211,102,0.15); color: #25d366;">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <div class="metric-details">
+                        <span class="metric-label">WhatsApp</span>
+                        <span class="metric-value" id="valWhatsappStatus">Connecting...</span>
+                    </div>
+                </div>
+
+                <div class="metric-pill" id="pillDb">
+                    <div class="metric-icon" style="background: rgba(56,189,248,0.15); color: #38bdf8;">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div class="metric-details">
+                        <span class="metric-label">Database</span>
+                        <span class="metric-value" id="valDbStatus">Checking...</span>
+                    </div>
+                </div>
+
+                <div class="metric-pill">
+                    <div class="metric-icon" style="background: rgba(168,85,247,0.15); color: #a855f7;">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <div class="metric-details">
+                        <span class="metric-label">RAM Usage</span>
+                        <span class="metric-value" id="valRam">-- MB</span>
+                    </div>
+                </div>
+
+                <div class="metric-pill">
+                    <div class="metric-icon" style="background: rgba(245,158,11,0.15); color: #f59e0b;">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="metric-details">
+                        <span class="metric-label">Uptime</span>
+                        <span class="metric-value" id="valUptime">0m</span>
+                    </div>
+                </div>
+
+                <div class="metric-pill">
+                    <div class="metric-icon" style="background: rgba(16,185,129,0.15); color: #10b981;">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <div class="metric-details">
+                        <span class="metric-label">Auto-Forward</span>
+                        <span class="metric-value" id="valAfState">Checking...</span>
+                    </div>
+                </div>
+
+                <div class="metric-pill" id="pillSessionId" title="Unique Bot Session ID (Click to copy)" onclick="copySessionId()" style="cursor: pointer;">
+                    <div class="metric-icon" style="background: rgba(236,72,153,0.15); color: #ec4899;">
+                        <i class="fas fa-fingerprint"></i>
+                    </div>
+                    <div class="metric-details">
+                        <span class="metric-label">Session ID</span>
+                        <span class="metric-value" id="valSessionId" style="font-family: monospace; font-size: 11px; max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Loading...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Navigation Jump Bar -->
+            <div class="nav-tabs">
+                <button class="nav-tab-btn active" onclick="jumpToSection('sec-connect')"><i class="fas fa-qrcode"></i> Connect & Pair</button>
+                <button class="nav-tab-btn" onclick="jumpToSection('sec-forward')"><i class="fas fa-share-nodes"></i> Auto-Forward</button>
+                <button class="nav-tab-btn" onclick="jumpToSection('sec-tc')"><i class="fas fa-wand-magic-sparkles"></i> Text Changer (TC)</button>
+                <button class="nav-tab-btn" onclick="jumpToSection('sec-auto')"><i class="fas fa-shield-halved"></i> Automations</button>
+                <button class="nav-tab-btn" onclick="jumpToSection('sec-console')"><i class="fas fa-terminal"></i> Console</button>
+            </div>
+
+            <!-- Section 1: WhatsApp Connection Mode -->
+            <section class="section-card" id="sec-connect">
+                <div class="section-header">
+                    <div>
+                        <div class="section-title"><i class="fas fa-plug" style="color: var(--accent);"></i> 1. WhatsApp Connection Mode</div>
+                        <div class="section-subtitle">Link your bot account via QR Code or High-Speed Pairing Code</div>
+                    </div>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <button type="button" class="btn-reset-session" onclick="promptResetSession()" title="Reset Session ID and generate a fresh QR Code">
+                            <i class="fas fa-arrows-rotate"></i> Reset Session & QR
+                        </button>
+                        <span id="connStateBadge" style="font-size: 11.5px; font-weight: 800; padding: 4px 12px; border-radius: 100px; background: rgba(255,255,255,0.05); color: var(--text-sub);">DISCONNECTED</span>
+                    </div>
+                </div>
+
+                <div class="tab-switch">
+                    <button id="btnTabQr" class="tab-btn active" onclick="switchLinkTab('qr')">
+                        <i class="fas fa-qrcode"></i> QR Code
+                    </button>
+                    <button id="btnTabPair" class="tab-btn" onclick="switchLinkTab('pair')">
+                        <i class="fas fa-mobile-screen-button"></i> Pairing Code
+                    </button>
+                </div>
+
+                <!-- QR View -->
+                <div class="qr-display" id="qrContainer">
+                    <div class="no-qr">
+                        <i class="fas fa-spinner fa-spin" style="font-size: 36px; color: var(--accent);"></i>
+                        <span>Initializing WhatsApp socket connection...</span>
+                    </div>
+                </div>
+
+                <!-- Pairing Code View -->
+                <div class="pair-display" id="pairContainer" style="display: none;">
+                    <div class="form-group" style="margin-bottom: 12px;">
+                        <label>
+                            <span><i class="fas fa-phone" style="color: var(--whatsapp);"></i> WhatsApp Phone Number (with Country Code)</span>
+                        </label>
+                        <div style="display: flex; gap: 10px; margin-top: 6px;" class="pair-phone-group">
+                            <input type="text" id="pairPhoneNumber" class="form-control" placeholder="e.g. 923453684061 or 03453684061" style="flex: 1; font-size: 14.5px;">
+                            <button class="btn-primary" onclick="getPairingCode()" id="btnGetPairCode" style="padding: 0 22px; width: auto; margin-top: 0; white-space: nowrap;">
+                                <i class="fas fa-key"></i> Get Code
+                            </button>
+                        </div>
+                    </div>
+                    <div id="pairCodeDisplay"></div>
+                </div>
+
+                <!-- Unique Session ID Badge -->
+                <div style="margin-top: 12px; margin-bottom: 12px; font-size: 11.5px; color: var(--text-sub); display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.03); padding: 7px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06);">
+                    <span style="display: flex; align-items: center; gap: 6px;"><i class="fas fa-fingerprint" style="color: #ec4899;"></i> <strong>Bot Session ID:</strong> <code id="badgeSessionId" style="color: #38bdf8; font-weight: 700; font-family: monospace; letter-spacing: 0.5px;">Loading...</code></span>
+                    <button type="button" onclick="copySessionId()" style="background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.25); color: #38bdf8; cursor: pointer; font-size: 11px; padding: 3px 8px; border-radius: 6px; display: flex; align-items: center; gap: 4px;">
+                        <i class="fas fa-copy"></i> Copy
+                    </button>
+                </div>
+
+                <!-- Movie Downloader & Auto-Forwarder Hub (Below QR) -->
+                <div style="margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--card-border);">
+                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+                        <div>
+                            <div style="font-size: 13.5px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 8px;">
+                                <i class="fas fa-film" style="color: #ec4899;"></i> Movie Auto-Forwarder & Watermark Hub
+                            </div>
+                            <div style="font-size: 11.5px; color: var(--text-sub);">Dual-delivery: Deliver to downloader (Loc 1) + auto-forward to your set destinations (Loc 2)</div>
+                        </div>
+                        <label class="switch" title="Enable Movie Auto-Forwarder">
+                            <input type="checkbox" id="movieForwardToggle" onchange="toggleMovieForwardUi(); saveConfig(true)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <!-- Watermark / Custom Sender Name -->
+                    <div class="form-group" style="margin-bottom: 12px;">
+                        <label>
+                            <span><i class="fas fa-signature" style="color: #ec4899;"></i> Downloaded Movie Name & Watermark (Replaces "Send By Kaif")</span>
+                            <span class="hint">Renames the "Send By..." on movie files & captions</span>
+                        </label>
+                        <input type="text" id="movieSenderName" class="form-control" placeholder="e.g. Send By Kaif (03466859436) or Kaif Movies HD">
+                    </div>
+
+                    <!-- Movie Forward Destination Settings -->
+                    <div id="movieForwardDetails" style="background: rgba(236, 72, 153, 0.05); border: 1px solid rgba(236, 72, 153, 0.25); border-radius: 14px; padding: 14px; margin-top: 8px;">
+                        <div class="form-group" style="margin-bottom: 12px;">
+                            <label>
+                                <span><i class="fas fa-filter" style="color: #f472b6;"></i> Movie Source Chats (Allowed Sources - Optional)</span>
+                                <span class="hint">Comma separated • Leave blank to allow downloads from ALL chats</span>
+                            </label>
+                            <input type="text" id="movieForwardSources" class="form-control" placeholder="e.g. 120363234567890@g.us (or leave blank for all)">
+                            <div style="font-size: 11.5px; color: var(--text-sub); margin-top: 4px;">
+                                <i class="fas fa-circle-info" style="color: #ec4899;"></i> Leave empty to forward movies triggered from <strong>any</strong> chat or group.
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 10px;">
+                            <label>
+                                <span><i class="fas fa-share-nodes" style="color: #f472b6;"></i> Movie Auto-Forward Destination Chats (Target JIDs)</span>
+                                <span class="hint">Comma separated • Where downloaded movies auto-forward</span>
+                            </label>
+                            <input type="text" id="movieForwardTargets" class="form-control" placeholder="e.g. 120363234567890@g.us, 120363112233445@newsletter">
+                            <div style="font-size: 11.5px; color: var(--text-sub); margin-top: 4px;">
+                                <i class="fas fa-circle-info" style="color: #ec4899;"></i> <strong>Dual-Delivery:</strong> Whenever anyone anywhere downloads a movie, it sends to them (Location 1) AND auto-forwards to these destination chats (Location 2).
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px;">
+                            <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #fff; cursor: pointer;">
+                                <input type="checkbox" id="movieForwardDocToggle" checked onchange="saveConfig(true)">
+                                <span><i class="fas fa-file-video" style="color: #60a5fa;"></i> Forward Movie Documents (.mkv / .mp4)</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #fff; cursor: pointer;">
+                                <input type="checkbox" id="movieForwardPicToggle" checked onchange="saveConfig(true)">
+                                <span><i class="fas fa-image" style="color: #34d399;"></i> Forward Movie Poster / Picture</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #fff; cursor: pointer;">
+                                <input type="checkbox" id="movieForwardTrailerToggle" checked onchange="saveConfig(true)">
+                                <span><i class="fas fa-film" style="color: #f59e0b;"></i> Forward Official Trailer Video</span>
+                            </label>
+                        </div>
+                        <div style="font-size: 11px; color: #94a3b8; margin-top: 8px;">
+                            <i class="fas fa-shield-halved" style="color: #38bdf8;"></i> <strong>Clean Delivery:</strong> Forwards (1) Poster Photo, (2) Playable Trailer Video, and (3) Movie Document directly to your configured groups/channels.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Global Auto-Forward Suite -->
+            <section class="section-card" id="sec-forward">
+                <div class="section-header">
+                    <div>
+                        <div class="section-title"><i class="fas fa-route" style="color: #60a5fa;"></i> 2. Global Auto-Forward Engine</div>
+                        <div class="section-subtitle">Fast, Non-Stopping explicit message dispatch across WhatsApp chats</div>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="autoForwardToggle" onchange="saveConfig(true)">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <span><i class="fas fa-filter" style="color: #a78bfa;"></i> Allowed Media Types & Filters</span>
+                        <span class="hint">Toggle message formats & Text Changer (TC) filter</span>
+                    </label>
+                    <div class="toggle-grid">
+                        <div class="toggle-item">
+                            <div class="toggle-info">
+                                <span class="toggle-name"><i class="fas fa-wand-magic-sparkles" style="color: #c084fc;"></i> Apply Text Changer (TC)</span>
+                                <span class="toggle-desc">1-to-1, 2-to-2 pair replacement (Old ➔ New)</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="fwdTcToggle" checked onchange="saveConfig(true)">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="toggle-item">
+                            <div class="toggle-info">
+                                <span class="toggle-name"><i class="fas fa-image" style="color: #3b82f6;"></i> Pictures</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="fwdPictureToggle" checked onchange="saveConfig(true)">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="toggle-item">
+                            <div class="toggle-info">
+                                <span class="toggle-name"><i class="fas fa-video" style="color: #ef4444;"></i> Videos</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="fwdVideoToggle" checked onchange="saveConfig(true)">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="toggle-item">
+                            <div class="toggle-info">
+                                <span class="toggle-name"><i class="fas fa-music" style="color: #10b981;"></i> Audios & Voice</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="fwdAudioToggle" checked onchange="saveConfig(true)">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="toggle-item">
+                            <div class="toggle-info">
+                                <span class="toggle-name"><i class="fas fa-file-lines" style="color: #f59e0b;"></i> Documents (2GB)</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="fwdDocumentToggle" checked onchange="saveConfig(true)">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="toggle-item">
+                            <div class="toggle-info">
+                                <span class="toggle-name"><i class="fas fa-note-sticky" style="color: #ec4899;"></i> Stickers</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="fwdStickerToggle" checked onchange="saveConfig(true)">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="toggle-item">
+                            <div class="toggle-info">
+                                <span class="toggle-name"><i class="fas fa-comment-dots" style="color: #8b5cf6;"></i> Text Messages</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="fwdTextToggle" checked onchange="saveConfig(true)">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <span><i class="fas fa-arrows-split-up-and-left" style="color: #38bdf8;"></i> Auto-Forward Routing Mode</span>
+                        <span class="hint">1 to 1 , 2 to 2 Routing or Broadcast Mode</span>
+                    </label>
+                    <div class="routing-mode-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 6px;">
+                        <label style="display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.02); border: 1px solid var(--card-border); padding: 12px 14px; border-radius: 12px; cursor: pointer;">
+                            <input type="radio" name="routingModeRadio" id="routeBroadcast" value="broadcast" checked onchange="switchRoutingUi('broadcast'); saveConfig(true)">
+                            <div>
+                                <div style="font-size: 13px; font-weight: 700; color: #fff;">📡 Broadcast Mode (All ➔ All)</div>
+                                <div style="font-size: 11px; color: var(--text-sub);">Every incoming message is sent to all target chats</div>
+                            </div>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.02); border: 1px solid var(--card-border); padding: 12px 14px; border-radius: 12px; cursor: pointer;">
+                            <input type="radio" name="routingModeRadio" id="routeOneToOne" value="oneToOne" onchange="switchRoutingUi('oneToOne'); saveConfig(true)">
+                            <div>
+                                <div style="font-size: 13px; font-weight: 700; color: #10b981;">🎯 1 to 1 , 2 to 2 Routing Mode</div>
+                                <div style="font-size: 11px; color: var(--text-sub);">Source 1 ➔ Target 1, Source 2 ➔ Target 2 (TC Boxes)</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Broadcast Mode Textareas (broad cast mode is ok) -->
+                <div id="broadcastModeContainer">
+                    <div class="form-group">
+                        <label>
+                            <span><i class="fas fa-right-to-bracket" style="color: #3b82f6;"></i> Source Chats (Incoming JIDs)</span>
+                            <span class="hint">Comma or newline separated • Explicit only</span>
+                        </label>
+                        <textarea id="sourceJids" class="form-control" rows="2" placeholder="e.g. 120363234567890@g.us, 120363112233445@newsletter"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <span><i class="fas fa-location-arrow" style="color: #10b981;"></i> Target Chats (Destination JIDs)</span>
+                            <span class="hint">Where forwarded messages will be delivered</span>
+                        </label>
+                        <textarea id="targetJids" class="form-control" rows="2" placeholder="e.g. 120363998877665@g.us, 923453684061@s.whatsapp.net"></textarea>
+                    </div>
+                </div>
+
+                <!-- 1 to 1 Paired Routes Container (Boxes like TC) -->
+                <div id="oneToOneModeContainer" style="display: none; margin-bottom: 18px;">
+                    <div class="form-group" style="margin-bottom: 8px;">
+                        <label>
+                            <span><i class="fas fa-arrow-right-arrow-left" style="color: #10b981;"></i> 1 to 1 Paired Route Boxes</span>
+                            <span class="hint">Source 1 ➔ Target 1, Source 2 ➔ Target 2</span>
+                        </label>
+                    </div>
+                    <div id="oneToOneRoutesRowsContainer"></div>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px;">
+                        <button type="button" class="btn-secondary" onclick="addOneToOneRow('', '')" style="width: auto; padding: 10px 20px; font-size: 13px;">
+                            <i class="fas fa-plus"></i> Add Another 1 to 1 Route (Source ➔ Target)
+                        </button>
+                        <button type="button" class="btn-secondary" onclick="resetToOneToOneExamples()" style="width: auto; padding: 10px 16px; font-size: 13px;">
+                            <i class="fas fa-rotate-left"></i> Reset to 2 Examples
+                        </button>
+                    </div>
+                </div>
+
+                <div class="info-tip-box">
+                    <i class="fas fa-circle-info" style="color: #38bdf8;"></i> <strong>Quick Tip:</strong> Inside WhatsApp, you can also manage forwarding on the fly:
+                    <br>• Type <code>.af source this</code> to set the current chat as source without typing JIDs!
+                    <br>• Type <code>.af target this</code> to set the current chat as destination target.
+                </div>
+            </section>
+
+            <!-- Section 3: VIP Multi-Pair Text Changer -->
+            <section class="section-card" id="sec-tc">
+                <div class="section-header">
+                    <div>
+                        <div class="section-title"><i class="fas fa-wand-magic-sparkles" style="color: var(--purple);"></i> 3. VIP Multi-Pair Text Changer</div>
+                        <div class="section-subtitle">Independent Pair Replacement: Old ➔ New • Automatically cleans both message captions and document file names (.mkv, .mp4)</div>
+                    </div>
+                </div>
+
+                <!-- Pair Rules Builder (Old ➔ New) -->
+                <div id="tcBuilderMode" style="margin-bottom: 14px;">
+                    <div id="pairRulesRowsContainer"></div>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px;">
+                        <button type="button" class="btn-secondary" onclick="addRuleRow('', '')" style="width: auto; padding: 10px 20px; font-size: 13px;">
+                            <i class="fas fa-plus"></i> Add Another Pair Rule (Old ➔ New)
+                        </button>
+                        <button type="button" class="btn-secondary" onclick="resetToTwoTcExamples()" style="width: auto; padding: 10px 16px; font-size: 13px;">
+                            <i class="fas fa-rotate-left"></i> Reset to 2 Examples
+                        </button>
+                    </div>
+                </div>
+
+                <div class="info-tip-box" style="margin-top: 14px; margin-bottom: 0;">
+                    <i class="fas fa-circle-check" style="color: #10b981;"></i> <strong>Automatic Full Cleaning:</strong> All configured pair rules automatically clean both <strong>text captions</strong> and <strong>document file names</strong> (.mkv, .mp4, etc.) before messages are delivered to target chats.
+                </div>
+            </section>
+
+            <!-- Section 4: Bot Protections & Automations -->
+            <section class="section-card" id="sec-auto">
+                <div class="section-header">
+                    <div>
+                        <div class="section-title"><i class="fas fa-shield-halved" style="color: #3b82f6;"></i> 4. Bot Protections & Mode</div>
+                        <div class="section-subtitle">Real-time anti-delete recovery, operating mode & contact status automations</div>
+                    </div>
+                    <span id="badgeWorkMode" style="font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 100px; background: rgba(56,189,248,0.15); color: #38bdf8;">🌐 PUBLIC MODE</span>
+                </div>
+
+                <div class="toggle-grid">
+                    <div class="toggle-item">
+                        <div class="toggle-info">
+                            <span class="toggle-name"><i class="fas fa-globe" style="color: #38bdf8;"></i> Bot Work Mode</span>
+                            <span class="toggle-desc">Status: <strong id="valWorkModeLabel" style="color: #38bdf8;">PUBLIC</strong> (Owner-only if Private)</span>
+                        </div>
+                        <div style="display: flex; gap: 6px; align-items: center;">
+                            <button type="button" id="btnModePublic" onclick="setWorkMode('public'); saveConfig(true)" style="background: rgba(56,189,248,0.2); border: 1px solid #38bdf8; color: #38bdf8; padding: 6px 12px; border-radius: 8px; font-weight: 800; font-size: 11.5px; cursor: pointer; transition: all 0.2s;">
+                                Public
+                            </button>
+                            <button type="button" id="btnModePrivate" onclick="setWorkMode('private'); saveConfig(true)" style="background: transparent; border: 1px solid rgba(255,255,255,0.1); color: var(--text-sub); padding: 6px 12px; border-radius: 8px; font-weight: 800; font-size: 11.5px; cursor: pointer; transition: all 0.2s;">
+                                Private
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="toggle-item">
+                        <div class="toggle-info">
+                            <span class="toggle-name"><i class="fas fa-shield-halved" style="color: #3b82f6;"></i> Anti Delete</span>
+                            <span class="toggle-desc">Instantly recover and re-send deleted text & media</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="antiDeleteToggle" onchange="saveConfig(true)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="toggle-item">
+                        <div class="toggle-info">
+                            <span class="toggle-name"><i class="fas fa-eye" style="color: #10b981;"></i> Auto Status Seen</span>
+                            <span class="toggle-desc">Automatically view contact WhatsApp statuses</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="autoStatusSeenToggle" onchange="saveConfig(true)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="toggle-item">
+                        <div class="toggle-info">
+                            <span class="toggle-name"><i class="fas fa-heart" style="color: #ef4444;"></i> Auto Status React</span>
+                            <span class="toggle-desc">Automatically send heart reaction to status updates</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="autoStatusReactToggle" onchange="saveConfig(true)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Actions Bar -->
+            <div class="btn-group-actions">
+                <button class="btn-primary" onclick="saveConfig()">
+                    <i class="fas fa-floppy-disk"></i> Save All Settings
+                </button>
+                <button class="btn-secondary" onclick="cleanTemp()">
+                    <i class="fas fa-broom"></i> Clean Memory & Temp
+                </button>
+                <button class="btn-danger" onclick="resetSession()">
+                    <i class="fas fa-arrows-rotate"></i> Reset Session & Re-link
+                </button>
+            </div>
+
+            <div id="configMessage"></div>
+
+            <!-- Section 5: Real-Time Server Console -->
+            <section class="section-card" id="sec-console" style="margin-top: 24px;">
+                <div class="section-header">
+                    <div>
+                        <div class="section-title"><i class="fas fa-terminal" style="color: var(--accent);"></i> 5. Live Server Console (Heroku Stream)</div>
+                        <div class="section-subtitle">Real-time log events streamed directly from the running bot</div>
+                    </div>
+                </div>
+
+                <div class="log-box">
+                    <div class="log-header">
+                        <span style="font-size: 12px; color: #94a3b8; font-weight: bold;">
+                            <i class="fas fa-signal" id="logStreamIcon" style="color: #10b981;"></i> Status: <span id="logStreamStatus" style="color: #10b981;">Connecting...</span>
+                        </span>
+                        <button onclick="clearLogConsole()" style="background: transparent; border: 1px solid #334155; color: #94a3b8; font-size: 11px; padding: 4px 12px; border-radius: 8px; cursor: pointer; transition: all 0.2s;">Clear Console</button>
+                    </div>
+                    <div id="logConsole" class="log-console">
+                        <div style="color: #64748b;">[System] Initializing live server log listener...</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <p>👑 <strong>KAIF-MD-V6 ULTRA VIP</strong> &copy; 2026 • Designed & Engineered by Kaif Chaudhary</p>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        let isSavingConfig = false;
+        let activeLinkTab = 'qr';
+        let lastQrData = null;
+        let lastConnectedState = null;
+        let activeTcMode = 'builder';
+
+        function jumpToSection(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => btn.classList.remove('active'));
+            if (window.event && window.event.currentTarget) {
+                window.event.currentTarget.classList.add('active');
+            }
+        }
+
+        function switchLinkTab(tab) {
+            activeLinkTab = tab;
+            const btnQr = document.getElementById('btnTabQr');
+            const btnPair = document.getElementById('btnTabPair');
+            const qrBox = document.getElementById('qrContainer');
+            const pairBox = document.getElementById('pairContainer');
+
+            if (tab === 'qr') {
+                btnQr.classList.add('active');
+                btnPair.classList.remove('active');
+                qrBox.style.display = 'block';
+                pairBox.style.display = 'none';
+            } else {
+                btnPair.classList.add('active');
+                btnQr.classList.remove('active');
+                qrBox.style.display = 'none';
+                pairBox.style.display = 'block';
+            }
+        }
+
+        function switchTcMode(mode) {
+            activeTcMode = mode;
+            const tabBuilder = document.getElementById('tabBtnBuilder');
+            const tabBulk = document.getElementById('tabBtnBulk');
+            const boxBuilder = document.getElementById('tcBuilderMode');
+            const boxBulk = document.getElementById('tcBulkMode');
+
+            if (mode === 'builder') {
+                tabBuilder.classList.add('active');
+                tabBulk.classList.remove('active');
+                boxBuilder.style.display = 'block';
+                boxBulk.style.display = 'none';
+                syncBulkToBuilder();
+            } else {
+                tabBulk.classList.add('active');
+                tabBuilder.classList.remove('active');
+                boxBuilder.style.display = 'none';
+                boxBulk.style.display = 'block';
+                syncBuilderToBulk();
+            }
+        }
+
+        // 1 to 1 Auto-Forward Route Boxes Management (Paired Boxes like TC)
+        function switchRoutingUi(mode) {
+            const broadcastBox = document.getElementById('broadcastModeContainer');
+            const oneToOneBox = document.getElementById('oneToOneModeContainer');
+            if (mode === 'oneToOne') {
+                syncTextareasToOneToOne();
+                if (broadcastBox) broadcastBox.style.display = 'none';
+                if (oneToOneBox) oneToOneBox.style.display = 'block';
+            } else {
+                syncOneToOneToTextareas();
+                if (broadcastBox) broadcastBox.style.display = 'block';
+                if (oneToOneBox) oneToOneBox.style.display = 'none';
+            }
+        }
+
+        function addOneToOneRow(srcVal = '', tgtVal = '') {
+            const container = document.getElementById('oneToOneRoutesRowsContainer');
+            if (!container) return;
+            const count = container.children.length;
+            const row = document.createElement('div');
+            row.className = 'pair-rule-row one-to-one-row';
+            row.innerHTML = `
+                <span class="pair-num-badge">#${count + 1}</span>
+                <input type="text" class="form-control route-src-input" placeholder="Source Chat JID (e.g. 120363234567890@g.us)" value="${escapeAttr(srcVal)}" style="flex: 1;" oninput="syncOneToOneToTextareas()">
+                <span class="pair-arrow" style="color: #10b981;">➔</span>
+                <input type="text" class="form-control route-tgt-input" placeholder="Target Chat JID (e.g. 120363998877665@g.us)" value="${escapeAttr(tgtVal)}" style="flex: 1;" oninput="syncOneToOneToTextareas()">
+                <button type="button" class="btn-del-rule" onclick="deleteOneToOneRow(this)" title="Delete Route">
+                    <i class="fas fa-trash"></i>
+                </button>
+            `;
+            container.appendChild(row);
+
+            // Auto-focus new row input if added empty
+            const srcInput = row.querySelector('.route-src-input');
+            if (srcInput && !srcVal) {
+                srcInput.focus();
+            }
+        }
+
+        function deleteOneToOneRow(btn) {
+            const row = btn.closest('.one-to-one-row');
+            if (row) {
+                row.remove();
+                renumberOneToOneRows();
+                syncOneToOneToTextareas();
+            }
+        }
+
+        function renumberOneToOneRows() {
+            const container = document.getElementById('oneToOneRoutesRowsContainer');
+            if (!container) return;
+            Array.from(container.children).forEach((row, idx) => {
+                const badge = row.querySelector('.pair-num-badge');
+                if (badge) badge.textContent = `#${idx + 1}`;
+            });
+        }
+
+        function syncOneToOneToTextareas() {
+            const container = document.getElementById('oneToOneRoutesRowsContainer');
+            if (!container) return;
+            const sources = [];
+            const targets = [];
+            Array.from(container.children).forEach(row => {
+                const srcInput = row.querySelector('.route-src-input');
+                const tgtInput = row.querySelector('.route-tgt-input');
+                const src = srcInput ? srcInput.value.trim() : '';
+                const tgt = tgtInput ? tgtInput.value.trim() : '';
+                if (src || tgt) {
+                    sources.push(src);
+                    targets.push(tgt);
+                }
+            });
+            const srcArea = document.getElementById('sourceJids');
+            const tgtArea = document.getElementById('targetJids');
+            if (srcArea) srcArea.value = sources.join(', ');
+            if (tgtArea) tgtArea.value = targets.join(', ');
+        }
+
+        function syncTextareasToOneToOne(force = false) {
+            const srcArea = document.getElementById('sourceJids');
+            const tgtArea = document.getElementById('targetJids');
+            const container = document.getElementById('oneToOneRoutesRowsContainer');
+            if (!container) return;
+
+            // Do not wipe if rows already exist in DOM unless explicitly forced!
+            if (!force && container.children.length > 0) {
+                return;
+            }
+
+            let sources = srcArea ? srcArea.value.split(/[,\n]/).map(s => s.trim()).filter(Boolean) : [];
+            let targets = tgtArea ? tgtArea.value.split(/[,\n]/).map(s => s.trim()).filter(Boolean) : [];
+            
+            container.innerHTML = '';
+            const maxLen = Math.max(sources.length, targets.length);
+            for (let i = 0; i < maxLen; i++) {
+                addOneToOneRow(sources[i] || '', targets[i] || '');
+            }
+        }
+
+        function resetToOneToOneExamples() {
+            const container = document.getElementById('oneToOneRoutesRowsContainer');
+            if (!container) return;
+            container.innerHTML = '';
+            addOneToOneRow('120363234567890@g.us', '120363998877665@g.us');
+            addOneToOneRow('120363112233445@newsletter', '923453684061@s.whatsapp.net');
+            syncOneToOneToTextareas();
+            saveConfig(true);
+        }
+
+        function resetToTwoTcExamples() {
+            const container = document.getElementById('pairRulesRowsContainer');
+            if (!container) return;
+            container.innerHTML = '';
+            addRuleRow('*||•™ADS🔝*', '*Kaif Group*');
+            addRuleRow('*COLOURS TV*', '*HUM TV*');
+            saveConfig(true);
+        }
+
+        function toggleMovieForwardUi() {
+            const toggle = document.getElementById('movieForwardToggle');
+            const details = document.getElementById('movieForwardDetails');
+            if (toggle && details) {
+                details.style.opacity = toggle.checked ? '1' : '0.45';
+                details.style.pointerEvents = toggle.checked ? 'auto' : 'none';
+            }
+        }
+
+        // Pair Rules Table Management
+        function addRuleRow(oldVal = '', newVal = '') {
+            const container = document.getElementById('pairRulesRowsContainer');
+            const count = container.children.length;
+            const row = document.createElement('div');
+            row.className = 'pair-rule-row';
+            row.innerHTML = `
+                <span class="pair-num-badge">#${count + 1}</span>
+                <input type="text" class="form-control rule-old-input" placeholder="Old Watermark pattern (e.g. *||•™𝐀𝐃𝐒🔝*)" value="${escapeAttr(oldVal)}" style="flex: 1;" oninput="syncBuilderToBulk()">
+                <span class="pair-arrow">➔</span>
+                <input type="text" class="form-control rule-new-input" placeholder="New Text (e.g. *Kaif Group*)" value="${escapeAttr(newVal)}" style="flex: 1;" oninput="syncBuilderToBulk()">
+                <button type="button" class="btn-del-rule" onclick="deleteRuleRow(this)" title="Delete Rule">
+                    <i class="fas fa-trash"></i>
+                </button>
+            `;
+            container.appendChild(row);
+        }
+
+        function deleteRuleRow(btn) {
+            const row = btn.closest('.pair-rule-row');
+            if (row) {
+                row.remove();
+                renumberRuleRows();
+                syncBuilderToBulk();
+            }
+        }
+
+        function renumberRuleRows() {
+            const container = document.getElementById('pairRulesRowsContainer');
+            Array.from(container.children).forEach((row, idx) => {
+                const badge = row.querySelector('.pair-num-badge');
+                if (badge) badge.textContent = `#${idx + 1}`;
+            });
+        }
+
+        function escapeAttr(str) {
+            return String(str || '').replace(/"/g, '&quot;');
+        }
+
+        function getCurrentRulesFromBuilder() {
+            const container = document.getElementById('pairRulesRowsContainer');
+            const rules = [];
+            Array.from(container.children).forEach(row => {
+                const oldInput = row.querySelector('.rule-old-input');
+                const newInput = row.querySelector('.rule-new-input');
+                if (oldInput && oldInput.value.trim()) {
+                    rules.push({
+                        old: oldInput.value.trim(),
+                        new: newInput ? newInput.value : ''
+                    });
+                }
+            });
+            return rules;
+        }
+
+        function syncBuilderToBulk() {
+            const rules = getCurrentRulesFromBuilder();
+            const bulkTextarea = document.getElementById('bulkRulesText');
+            if (bulkTextarea) {
+                bulkTextarea.value = rules.map(r => `${r.old} | ${r.new}`).join('\n');
+            }
+        }
+
+        function syncBulkToBuilder() {
+            const bulkTextarea = document.getElementById('bulkRulesText');
+            if (!bulkTextarea) return;
+            const text = bulkTextarea.value;
+            const container = document.getElementById('pairRulesRowsContainer');
+            container.innerHTML = '';
+
+            const lines = text.split(/[\n;]+/).map(s => s.trim()).filter(Boolean);
+            lines.forEach(line => {
+                const pipeIdx = line.indexOf('|');
+                if (pipeIdx !== -1) {
+                    const o = line.substring(0, pipeIdx).trim();
+                    const n = line.substring(pipeIdx + 1).replace(/^[\r\n]+|[\r\n]+$/g, '');
+                    if (o) addRuleRow(o, n);
+                } else if (line) {
+                    addRuleRow(line, '');
+                }
+            });
+
+            if (container.children.length === 0) {
+                addRuleRow('', '');
+            }
+        }
+
+        function setRulesToUi(rules) {
+            const container = document.getElementById('pairRulesRowsContainer');
+            container.innerHTML = '';
+            if (Array.isArray(rules) && rules.length > 0 && rules.length !== 6) {
+                rules.forEach(r => addRuleRow(r.old || r.oldText || '', r.new !== undefined ? r.new : ''));
+            } else {
+                // Exactly 2 example rules
+                addRuleRow('*||•™ADS🔝*', '*Kaif Group*');
+                addRuleRow('*COLOURS TV*', '*HUM TV*');
+            }
+        }
+
+        let currentWorkMode = 'public';
+
+        function setWorkMode(mode) {
+            currentWorkMode = (String(mode).toLowerCase() === 'private') ? 'private' : 'public';
+            updateWorkModeUi(currentWorkMode);
+        }
+
+        function updateWorkModeUi(mode) {
+            const isPrivate = (mode === 'private');
+            const btnPub = document.getElementById('btnModePublic');
+            const btnPriv = document.getElementById('btnModePrivate');
+            const label = document.getElementById('valWorkModeLabel');
+            const badge = document.getElementById('badgeWorkMode');
+
+            if (btnPub && btnPriv) {
+                if (isPrivate) {
+                    btnPub.style.background = 'transparent';
+                    btnPub.style.borderColor = 'rgba(255,255,255,0.1)';
+                    btnPub.style.color = 'var(--text-sub)';
+
+                    btnPriv.style.background = 'rgba(236,72,153,0.2)';
+                    btnPriv.style.borderColor = '#ec4899';
+                    btnPriv.style.color = '#ec4899';
+                } else {
+                    btnPub.style.background = 'rgba(56,189,248,0.2)';
+                    btnPub.style.borderColor = '#38bdf8';
+                    btnPub.style.color = '#38bdf8';
+
+                    btnPriv.style.background = 'transparent';
+                    btnPriv.style.borderColor = 'rgba(255,255,255,0.1)';
+                    btnPriv.style.color = 'var(--text-sub)';
+                }
+            }
+
+            if (label) {
+                label.textContent = isPrivate ? 'PRIVATE' : 'PUBLIC';
+                label.style.color = isPrivate ? '#ec4899' : '#38bdf8';
+            }
+
+            if (badge) {
+                badge.textContent = isPrivate ? '🔒 PRIVATE MODE' : '🌐 PUBLIC MODE';
+                badge.style.color = isPrivate ? '#ec4899' : '#38bdf8';
+                badge.style.background = isPrivate ? 'rgba(236,72,153,0.15)' : 'rgba(56,189,248,0.15)';
+            }
+        }
+
+        async function loadConfig() {
+            try {
+                const res = await fetch('/api/config');
+                const data = await res.json();
+                
+                currentWorkMode = (data.workMode || 'public').toLowerCase();
+                updateWorkModeUi(currentWorkMode);
+
+                document.getElementById('antiDeleteToggle').checked = data.antiDelete === true;
+                document.getElementById('autoStatusSeenToggle').checked = data.autoStatusSeen === true;
+                document.getElementById('autoStatusReactToggle').checked = data.autoStatusReact === true;
+                document.getElementById('autoForwardToggle').checked = !!data.autoForwardEnabled;
+
+                document.getElementById('fwdPictureToggle').checked = data.forwardPicture !== false;
+                document.getElementById('fwdVideoToggle').checked = data.forwardVideo !== false;
+                document.getElementById('fwdAudioToggle').checked = data.forwardAudio !== false;
+                document.getElementById('fwdDocumentToggle').checked = data.forwardDocument !== false;
+                document.getElementById('fwdStickerToggle').checked = data.forwardSticker !== false;
+                document.getElementById('fwdTextToggle').checked = data.forwardText !== false;
+                document.getElementById('fwdTcToggle').checked = data.applyTextChanger !== false;
+
+                const routingMode = data.routingMode === 'oneToOne' ? 'oneToOne' : 'broadcast';
+                if (routingMode === 'oneToOne') {
+                    document.getElementById('routeOneToOne').checked = true;
+                } else {
+                    document.getElementById('routeBroadcast').checked = true;
+                }
+
+                // Do not overwrite user inputs if currently editing / active element
+                const activeId = document.activeElement ? document.activeElement.id : null;
+                const isUserTyping = activeId && ['movieSenderName', 'movieForwardSources', 'movieForwardTargets', 'sourceJids', 'targetJids'].includes(activeId);
+                
+                if (!isUserTyping) {
+                    const senderEl = document.getElementById('movieSenderName');
+                    if (senderEl) senderEl.value = data.movieSenderName || 'Send By Kaif (03466859436)';
+
+                    const mSourcesEl = document.getElementById('movieForwardSources');
+                    if (mSourcesEl) mSourcesEl.value = data.movieForwardSources?.join(', ') || '';
+
+                    const mTargetsEl = document.getElementById('movieForwardTargets');
+                    if (mTargetsEl) mTargetsEl.value = data.movieForwardTargets?.join(', ') || '';
+
+                    const srcArea = document.getElementById('sourceJids');
+                    if (srcArea) srcArea.value = data.sourceJids?.join(', ') || '';
+
+                    const tgtArea = document.getElementById('targetJids');
+                    if (tgtArea) tgtArea.value = data.targetJids?.join(', ') || '';
+
+                    syncTextareasToOneToOne(true);
+                }
+
+                document.getElementById('movieForwardToggle').checked = !!data.movieForwardEnabled;
+                document.getElementById('movieForwardDocToggle').checked = data.movieForwardDoc !== false;
+                document.getElementById('movieForwardPicToggle').checked = data.movieForwardPic !== false;
+                document.getElementById('movieForwardTrailerToggle').checked = data.movieForwardTrailer !== false;
+                toggleMovieForwardUi();
+                switchRoutingUi(routingMode);
+
+                if (Array.isArray(data.replaceRules) && data.replaceRules.length > 0) {
+                    setRulesToUi(data.replaceRules);
+                } else if (Array.isArray(data.oldTextRegex) && data.oldTextRegex.length > 0) {
+                    const fallbackRules = data.oldTextRegex.map(old => ({ old, new: data.newText || '' }));
+                    setRulesToUi(fallbackRules);
+                } else {
+                    setRulesToUi([]);
+                }
+
+                console.log('✅ Configuration loaded successfully.');
+            } catch (e) {
+                console.error('Failed to load configuration:', e);
+            }
+        }
+
+        async function saveConfig(isToggle = false) {
+            if (isSavingConfig) return;
+            isSavingConfig = true;
+
+            const workMode = currentWorkMode;
+            const antiDelete = document.getElementById('antiDeleteToggle').checked;
+            const autoStatusSeen = document.getElementById('autoStatusSeenToggle').checked;
+            const autoStatusReact = document.getElementById('autoStatusReactToggle').checked;
+            const autoForwardEnabled = document.getElementById('autoForwardToggle').checked;
+            const forwardPicture = document.getElementById('fwdPictureToggle').checked;
+            const forwardVideo = document.getElementById('fwdVideoToggle').checked;
+            const forwardAudio = document.getElementById('fwdAudioToggle').checked;
+            const forwardDocument = document.getElementById('fwdDocumentToggle').checked;
+            const forwardSticker = document.getElementById('fwdStickerToggle').checked;
+            const forwardText = document.getElementById('fwdTextToggle').checked;
+            const applyTextChanger = document.getElementById('fwdTcToggle').checked;
+            const routingMode = document.getElementById('routeOneToOne').checked ? 'oneToOne' : 'broadcast';
+            if (routingMode === 'oneToOne') {
+                syncOneToOneToTextareas();
+            }
+            const movieSenderName = document.getElementById('movieSenderName').value.trim() || 'Send By Kaif (03466859436)';
+            const movieForwardEnabled = document.getElementById('movieForwardToggle').checked;
+            const movieForwardSources = (document.getElementById('movieForwardSources')?.value || '').split(/,|\n/).map(j => j.trim()).filter(Boolean);
+            const movieForwardTargets = (document.getElementById('movieForwardTargets')?.value || '').split(/,|\n/).map(j => j.trim()).filter(Boolean);
+            const movieForwardDoc = document.getElementById('movieForwardDocToggle').checked;
+            const movieForwardPic = document.getElementById('movieForwardPicToggle').checked;
+            const movieForwardTrailer = document.getElementById('movieForwardTrailerToggle').checked;
+
+            const sourceJids = document.getElementById('sourceJids').value.split(/,|\n/).map(j => j.trim()).filter(Boolean);
+            const targetJids = document.getElementById('targetJids').value.split(/,|\n/).map(j => j.trim()).filter(Boolean);
+            
+            // Gather rules from whichever mode is active
+            if (activeTcMode === 'bulk') {
+                syncBulkToBuilder();
+            }
+            const replaceRules = getCurrentRulesFromBuilder();
+            const oldTextRegex = replaceRules.map(r => r.old);
+            const newText = replaceRules[0]?.new || '';
+
+            const msgDiv = document.getElementById('configMessage');
+            msgDiv.innerHTML = '<span style="color: #f59e0b;"><i class="fas fa-spinner fa-spin"></i> Saving settings...</span>';
+
+            try {
+                const res = await fetch('/api/config', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        workMode,
+                        antiDelete,
+                        autoStatusSeen,
+                        autoStatusReact,
+                        autoForwardEnabled,
+                        forwardPicture,
+                        forwardVideo,
+                        forwardAudio,
+                        forwardDocument,
+                        forwardSticker,
+                        forwardText,
+                        applyTextChanger,
+                        routingMode,
+                        movieSenderName,
+                        movieForwardEnabled,
+                        movieForwardSources,
+                        movieForwardTargets,
+                        movieForwardDoc,
+                        movieForwardPic,
+                        movieForwardTrailer,
+                        sourceJids,
+                        targetJids,
+                        replaceRules,
+                        oldTextRegex,
+                        newText
+                    })
+                });
+
+                const data = await res.json();
+                if (data.success) {
+                    msgDiv.innerHTML = `<span style="color: #25d366; background: rgba(37,211,102,0.1); padding: 8px 18px; border-radius: 100px; display: inline-block;"><i class="fas fa-circle-check"></i> ${isToggle ? 'Toggle Updated!' : 'Settings Saved Successfully!'}</span>`;
+                    setTimeout(() => { msgDiv.innerHTML = ''; }, 2500);
+                } else {
+                    msgDiv.innerHTML = '<span style="color: #ff4d4d;"><i class="fas fa-circle-exclamation"></i> Save failed: ' + (data.error || 'Unknown error') + '</span>';
+                }
+            } catch (e) {
+                msgDiv.innerHTML = '<span style="color: #ff4d4d;"><i class="fas fa-circle-exclamation"></i> Error saving settings</span>';
+            } finally {
+                setTimeout(() => {
+                    isSavingConfig = false;
+                }, 2500);
+            }
+        }
+
+        
+
+        async function cleanTemp() {
+            const msgDiv = document.getElementById('configMessage');
+            msgDiv.innerHTML = '<span style="color: #60a5fa;"><i class="fas fa-spinner fa-spin"></i> Cleaning temp files & memory...</span>';
+            try {
+                const res = await fetch('/api/clean', { method: 'POST' });
+                const data = await res.json();
+                if (data.success) {
+                    msgDiv.innerHTML = `<span style="color: #60a5fa; background: rgba(59,130,246,0.1); padding: 8px 18px; border-radius: 100px; display: inline-block;"><i class="fas fa-broom"></i> ${data.message}</span>`;
+                    setTimeout(() => { msgDiv.innerHTML = ''; }, 3500);
+                } else {
+                    msgDiv.innerHTML = '<span style="color: #ff4d4d;">Cleaning failed</span>';
+                }
+            } catch (e) {
+                msgDiv.innerHTML = '<span style="color: #ff4d4d;">Clean error</span>';
+            }
+        }
+
+        let fastPollTimer = null;
+        function startFastStatusPolling() {
+            if (fastPollTimer) clearInterval(fastPollTimer);
+            let ticks = 0;
+            fastPollTimer = setInterval(async () => {
+                ticks++;
+                await checkStatus();
+                if (ticks >= 25 || (lastQrData && lastQrData !== 'loading') || lastConnectedState === true) {
+                    clearInterval(fastPollTimer);
+                    fastPollTimer = null;
+                }
+            }, 600);
+        }
+
+        async function resetSession() {
+            if (!confirm('Reset WhatsApp session? This will clear active credentials and allow you to link a new QR code or pairing code.')) return;
+            const msgDiv = document.getElementById('configMessage');
+            msgDiv.innerHTML = '<span style="color: #ef4444;"><i class="fas fa-spinner fa-spin"></i> Resetting session & generating QR...</span>';
+            lastQrData = null;
+            lastConnectedState = null;
+            const pairDisplay = document.getElementById('pairCodeDisplay');
+            if (pairDisplay) pairDisplay.innerHTML = '';
+            try {
+                const res = await fetch('/api/reset-session', { method: 'POST' });
+                const data = await res.json();
+                if (data.success) {
+                    msgDiv.innerHTML = '<span style="color: #25d366;"><i class="fas fa-circle-check"></i> Session reset! Please scan the new QR code or get a new pairing code.</span>';
+                    setTimeout(() => { msgDiv.innerHTML = ''; }, 4000);
+                    await checkStatus();
+                    if (!data.qr) startFastStatusPolling();
+                } else {
+                    msgDiv.innerHTML = '<span style="color: #ff4d4d;">Reset failed</span>';
+                }
+            } catch (e) {
+                msgDiv.innerHTML = '<span style="color: #ff4d4d;">Reset error</span>';
+            }
+        }
+
+        function formatPairingCode(code) {
+            if (!code) return '';
+            const clean = String(code).replace(/[^A-Z0-9]/gi, '').toUpperCase();
+            if (clean.length === 8) {
+                return clean.slice(0, 4) + '-' + clean.slice(4);
+            }
+            return code;
+        }
+
+        function renderPairingCodeCard(code, phoneNumber = '') {
+            const display = document.getElementById('pairCodeDisplay');
+            if (!display) return;
+            const formatted = formatPairingCode(code);
+            const numBanner = phoneNumber ? `
+                <div style="display: inline-flex; align-items: center; gap: 6px; background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.3); border-radius: 8px; padding: 4px 12px; margin-bottom: 10px; font-size: 13px; color: #38bdf8; font-weight: 700;">
+                    <i class="fas fa-mobile-screen"></i> Requested for: +${phoneNumber}
+                </div>
+            ` : '';
+
+            display.innerHTML = `
+                <div style="background: rgba(37,211,102,0.08); border: 1px solid rgba(37,211,102,0.3); border-radius: 18px; padding: 20px; margin-top: 14px; text-align: center;">
+                    ${numBanner}
+                    <div style="font-size: 11px; color: var(--text-sub); font-weight: 700; letter-spacing: 1px; margin-bottom: 8px;">YOUR WHATSAPP PAIRING CODE</div>
+                    <div style="font-size: 32px; font-weight: 800; letter-spacing: 4px; color: #25d366; font-family: monospace; text-shadow: 0 0 16px rgba(37,211,102,0.4); margin: 8px 0;" id="pairingCodeVal">${formatted}</div>
+                    <button onclick="copyPairingCode('${formatted}')" style="background: var(--whatsapp); color: #000; font-weight: 800; border: none; padding: 10px 22px; border-radius: 10px; cursor: pointer; font-size: 14px; transition: all 0.2s; margin-top: 8px; box-shadow: 0 4px 12px rgba(37,211,102,0.3);">
+                        <i class="fas fa-copy"></i> Copy Code
+                    </button>
+                    <div style="margin-top: 16px; font-size: 12px; color: var(--text-sub); text-align: left; background: rgba(0,0,0,0.35); padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); line-height: 1.6;">
+                        <strong style="color: #fff;"><i class="fas fa-circle-info" style="color: #3b82f6;"></i> How to link on phone:</strong><br>
+                        1. Open WhatsApp on your primary phone (${phoneNumber ? `<strong style="color: #38bdf8;">+${phoneNumber}</strong>` : 'must match the number above'}).<br>
+                        2. Tap <strong>Settings / Menu (⋮)</strong> > <strong>Linked Devices</strong>.<br>
+                        3. Tap <strong>Link a Device</strong> > Select <strong>Link with phone number instead</strong>.<br>
+                        4. Enter the code <strong style="color: #25d366;">${formatted}</strong> shown above.
+                    </div>
+                </div>
+            `;
+        }
+
+        function copyPairingCode(code) {
+            navigator.clipboard.writeText(code).then(() => {
+                const display = document.getElementById('configMessage');
+                display.innerHTML = '<span style="color: #25d366; background: rgba(37,211,102,0.1); padding: 8px 18px; border-radius: 100px; display: inline-block;"><i class="fas fa-check"></i> Pairing code copied to clipboard!</span>';
+                setTimeout(() => { display.innerHTML = ''; }, 3000);
+            }).catch(() => {
+                alert('Pairing Code: ' + code);
+            });
+        }
+
+        async function getPairingCode() {
+            const phoneInput = document.getElementById('pairPhoneNumber');
+            const btn = document.getElementById('btnGetPairCode');
+            const display = document.getElementById('pairCodeDisplay');
+            const number = phoneInput.value.trim();
+
+            if (!number) {
+                display.innerHTML = '<span style="color: #ff4d4d; font-size: 13px;"><i class="fas fa-circle-exclamation"></i> Please enter your WhatsApp phone number (e.g. 923453684061 or 03453684061)</span>';
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Requesting...';
+            display.innerHTML = '<span style="color: #f59e0b; font-size: 13px;"><i class="fas fa-spinner fa-spin"></i> Requesting pairing code from WhatsApp servers...</span>';
+
+            try {
+                const res = await fetch('/api/pairing-code', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ phoneNumber: number })
+                });
+
+                const data = await res.json();
+                if (data.success && data.pairingCode) {
+                    renderPairingCodeCard(data.pairingCode, data.phoneNumber);
+                } else {
+                    display.innerHTML = '<span style="color: #ff4d4d; font-size: 13px;"><i class="fas fa-circle-exclamation"></i> ' + (data.error || 'Failed to generate pairing code.') + '</span>';
+                }
+            } catch (e) {
+                display.innerHTML = '<span style="color: #ff4d4d; font-size: 13px;"><i class="fas fa-circle-exclamation"></i> Network error generating pairing code. Please try again.</span>';
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-key"></i> Get Code';
+            }
+        }
+
+        function copySessionId() {
+            const sess = document.getElementById('valSessionId')?.textContent || document.getElementById('badgeSessionId')?.textContent;
+            if (sess && sess !== 'Loading...') {
+                navigator.clipboard.writeText(sess).then(() => {
+                    alert('📋 Copied Unique Session ID:\n' + sess);
+                }).catch(() => {
+                    prompt('Copy Session ID:', sess);
+                });
+            }
+        }
+
+        function formatUptime(seconds) {
+            if (!seconds || seconds <= 0) return '0m';
+            const d = Math.floor(seconds / 86400);
+            const h = Math.floor((seconds % 86400) / 3600);
+            const m = Math.floor((seconds % 3600) / 60);
+            if (d > 0) return `${d}d ${h}h`;
+            if (h > 0) return `${h}h ${m}m`;
+            return `${m}m`;
+        }
+
+        async function promptResetSession() {
+            const currentSess = document.getElementById('valSessionId')?.textContent || 'this bot';
+            if (!confirm(`⚠️ Are you sure you want to reset this bot session?\n\nBot Session: ${currentSess}\n\nThis will cleanly purge active credentials and restart with a fresh unique QR Code without affecting other bots.`)) {
+                return;
+            }
+            lastQrData = null;
+            lastConnectedState = null;
+            const pairDisplay = document.getElementById('pairCodeDisplay');
+            if (pairDisplay) pairDisplay.innerHTML = '';
+            const qrContainer = document.getElementById('qrContainer');
+            if (qrContainer) {
+                qrContainer.innerHTML = `
+                    <div class="no-qr">
+                        <i class="fas fa-circle-notch fa-spin" style="font-size: 38px; color: var(--accent);"></i>
+                        <span style="font-weight: 700; color: #fff; margin-top: 10px;">Purging session & generating fresh QR...</span>
+                        <span style="font-size: 11.5px; color: var(--text-sub);">Usually takes 1-2 seconds</span>
+                    </div>
+                `;
+            }
+            const msgDiv = document.getElementById('configMessage');
+            try {
+                const res = await fetch('/api/reset-session', { method: 'POST' });
+                const data = await res.json();
+                if (data.success) {
+                    if (msgDiv) {
+                        msgDiv.innerHTML = '<span style="color: #25d366; background: rgba(37,211,102,0.1); padding: 8px 18px; border-radius: 100px; display: inline-block;"><i class="fas fa-circle-check"></i> Session reset! QR / Pairing ready.</span>';
+                        setTimeout(() => { msgDiv.innerHTML = ''; }, 3500);
+                    }
+                    await checkStatus();
+                    if (!data.qr) startFastStatusPolling();
+                } else {
+                    alert('❌ Reset failed: ' + (data.error || 'Unknown error'));
+                }
+            } catch (e) {
+                alert('❌ Error requesting session reset: ' + e.message);
+            }
+        }
+
+        async function checkStatus() {
+            try {
+                const res = await fetch('/api/status');
+                const data = await res.json();
+
+                const valWa = document.getElementById('valWhatsappStatus');
+                const connBadge = document.getElementById('connStateBadge');
+                if (data.connected) {
+                    valWa.textContent = data.user?.phone ? `+${data.user.phone}` : 'Connected';
+                    valWa.style.color = '#25d366';
+                    connBadge.textContent = 'ONLINE';
+                    connBadge.style.background = 'rgba(37,211,102,0.15)';
+                    connBadge.style.color = '#25d366';
+                } else {
+                    valWa.textContent = 'Offline';
+                    valWa.style.color = '#ff4d4d';
+                    connBadge.textContent = 'OFFLINE';
+                    connBadge.style.background = 'rgba(239,68,68,0.15)';
+                    connBadge.style.color = '#f87171';
+                }
+
+                const valDb = document.getElementById('valDbStatus');
+                if (data.dbConnected) {
+                    valDb.textContent = 'Online';
+                    valDb.style.color = '#38bdf8';
+                } else {
+                    valDb.textContent = 'Offline';
+                    valDb.style.color = '#ff4d4d';
+                }
+
+                if (data.memoryRss) {
+                    document.getElementById('valRam').textContent = data.memoryRss;
+                }
+
+                if (data.uptime !== undefined) {
+                    document.getElementById('valUptime').textContent = formatUptime(data.uptime);
+                }
+
+                const valAf = document.getElementById('valAfState');
+                if (data.autoForward) {
+                    if (data.autoForward.enabled) {
+                        valAf.textContent = `Active (${data.autoForward.sourcesCount} ➔ ${data.autoForward.targetsCount})`;
+                        valAf.style.color = '#10b981';
+                    } else {
+                        valAf.textContent = 'Paused';
+                        valAf.style.color = '#8696a0';
+                    }
+                }
+
+                if (data.workMode && !isSavingConfig) {
+                    currentWorkMode = data.workMode;
+                    updateWorkModeUi(currentWorkMode);
+                }
+
+                if (data.sessionId) {
+                    const valSess = document.getElementById('valSessionId');
+                    if (valSess) {
+                        valSess.textContent = data.sessionId;
+                        valSess.title = data.sessionId;
+                    }
+                    const badgeSess = document.getElementById('badgeSessionId');
+                    if (badgeSess) {
+                        badgeSess.textContent = data.sessionId;
+                        badgeSess.title = data.sessionId;
+                    }
+                }
+
+                const qrContainer = document.getElementById('qrContainer');
+                const pairDisplay = document.getElementById('pairCodeDisplay');
+
+                if (data.connected) {
+                    if (lastConnectedState !== true) {
+                        qrContainer.innerHTML = `
+                            <div class="no-qr">
+                                <i class="fas fa-circle-check" style="color: #25d366; font-size: 54px;"></i>
+                                <span style="color: #25d366; font-weight: 800; font-size: 16px;">WhatsApp Connected & Ready!</span>
+                                <span style="font-size: 12px; color: var(--text-sub);">Account: ${data.user?.phone ? '+' + data.user.phone : 'Ready'}</span>
+                            </div>
+                        `;
+                        if (pairDisplay) {
+                            pairDisplay.innerHTML = `
+                                <div style="background: rgba(37,211,102,0.1); border: 1px solid rgba(37,211,102,0.3); border-radius: 18px; padding: 20px; margin-top: 10px; text-align: center;">
+                                    <i class="fas fa-circle-check" style="color: #25d366; font-size: 42px;"></i>
+                                    <div style="color: #25d366; font-weight: 800; font-size: 16px; margin-top: 8px;">WhatsApp Connected & Ready!</div>
+                                </div>
+                            `;
+                        }
+                        lastConnectedState = true;
+                        lastQrData = null;
+                    }
+                } else if (data.qr) {
+                    lastConnectedState = false;
+                    if (lastQrData !== data.qr) {
+                        qrContainer.innerHTML = `
+                            <div class="qr-wrapper">
+                                <img src="${data.qr}" alt="WhatsApp QR Code">
+                            </div>
+                            <p style="margin-top: 14px; font-size: 13px; color: var(--text-sub); font-weight: 600;"><i class="fas fa-camera" style="color: var(--accent);"></i> Scan with WhatsApp > Linked Devices</p>
+                        `;
+                        lastQrData = data.qr;
+                    }
+                    if (data.pairingCode && pairDisplay && !pairDisplay.innerHTML.includes('YOUR WHATSAPP PAIRING CODE')) {
+                        renderPairingCodeCard(data.pairingCode, data.phoneNumber);
+                    }
+                } else {
+                    lastConnectedState = false;
+                    if (lastQrData !== 'loading') {
+                        qrContainer.innerHTML = `
+                            <div class="no-qr">
+                                <i class="fas fa-spinner fa-spin" style="font-size: 36px; color: var(--accent);"></i>
+                                <span>Generating fresh QR / Pairing code...</span>
+                            </div>
+                        `;
+                        lastQrData = 'loading';
+                    }
+                }
+            } catch (e) {
+                console.error('Status error:', e);
+            }
+        }
+
+        // Live Log SSE Reader
+        function initLogStream() {
+            const consoleEl = document.getElementById('logConsole');
+            const statusEl = document.getElementById('logStreamStatus');
+            const iconEl = document.getElementById('logStreamIcon');
+            
+            if (!consoleEl) return;
+
+            let eventSource = null;
+            let reconnectTimer = null;
+
+            function connect() {
+                if (eventSource) eventSource.close();
+
+                statusEl.textContent = 'Connecting...';
+                statusEl.style.color = '#f59e0b';
+                iconEl.style.color = '#f59e0b';
+
+                eventSource = new EventSource('/api/logs');
+
+                eventSource.onopen = () => {
+                    statusEl.textContent = 'Connected';
+                    statusEl.style.color = '#10b981';
+                    iconEl.style.color = '#10b981';
+                    if (reconnectTimer) { clearInterval(reconnectTimer); reconnectTimer = null; }
+                };
+
+                eventSource.onmessage = (event) => {
+                    try {
+                        const data = JSON.parse(event.data);
+                        if (data.type === 'heartbeat') return;
+
+                        if (data.type === 'config_updated') {
+                            if (!isSavingConfig && !document.activeElement?.classList?.contains('form-control')) {
+                                loadConfig();
+                            }
+                            return;
+                        }
+
+                        if (data.type === 'status_update') {
+                            checkStatus();
+                            return;
+                        }
+
+                        const line = document.createElement('div');
+                        const timeStr = data.timestamp ? new Date(data.timestamp).toLocaleTimeString() : new Date().toLocaleTimeString();
+                        
+                        if (data.type === 'error') {
+                            line.style.color = '#f87171';
+                        } else {
+                            line.style.color = '#38bdf8';
+                        }
+                        
+                        line.textContent = `[${timeStr}] ${data.text}`;
+                        consoleEl.appendChild(line);
+
+                        if (consoleEl.children.length > 250) {
+                            consoleEl.removeChild(consoleEl.firstChild);
+                        }
+                        consoleEl.scrollTop = consoleEl.scrollHeight;
+                    } catch (e) {}
+                };
+
+                eventSource.onerror = () => {
+                    statusEl.textContent = 'Disconnected (Reconnecting...)';
+                    statusEl.style.color = '#ef4444';
+                    iconEl.style.color = '#ef4444';
+                    eventSource.close();
+
+                    if (!reconnectTimer) {
+                        reconnectTimer = setInterval(() => {
+                            connect();
+                        }, 5000);
+                    }
+                };
+            }
+
+            connect();
+        }
+
+        function clearLogConsole() {
+            const consoleEl = document.getElementById('logConsole');
+            if (consoleEl) consoleEl.innerHTML = '<div style="color: #64748b;">[System] Console cleared. Listening for live server logs...</div>';
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadConfig();
+            checkStatus();
+            setInterval(checkStatus, 3000);
+            initLogStream();
+        });
+    </script>
+</body>
+</html>
