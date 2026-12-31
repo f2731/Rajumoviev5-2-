@@ -1,0 +1,14 @@
+{
+    "apps": [
+        {
+            "name": "kaif-md-v6",
+            "script": "index.js",
+            "watch": false,
+            "node_args": "--expose-gc --max-old-space-size=400",
+            "max_memory_restart": "450M",
+            "env": {
+                "NODE_ENV": "production"
+            }
+        }
+    ]
+}
